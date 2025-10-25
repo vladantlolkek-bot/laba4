@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Лабораторная №4 — Селекторы CSS (строго)</title>
+
+  <style>
+    /* ---------------------------
+        Универсальный селектор
+       --------------------------- */
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f7f7f7;
+      padding: 24px;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    /общий контейнер/
+    header, section, footer {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    nav { margin-top: 8px; }
+
+    /* ---------------------------
+       Селекторы по тегу
+       --------------------------- */
+    h1 {
+      font-size: 28px;
+      text-align: center;
+
+    }
+
+    h2 { font-size: 18px; margin-bottom: 6px; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    p  { font-size: 14px; }
+
+    /* ---------------------------
+       Селекторы по классам
+       --------------------------- */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .link {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .special-link {
+      
+    }
+
+    .widget {
+      margin-bottom: 12px;
+    }
+
+    .important-widget {
+      border: 1px dashed rgba(0,0,0,0.06);
+      padding: 10px;
+    }
+
+    .color-list {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .highlighted {
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: transparent; /* цвет текста будет установлен селектором */
+      cursor: pointer;
+    }
+
+    /*Селектор по идентификатору
+       (первый пост — "Оранжевый")*/
+      
+    #first-post h2,
+    #first-post p {
+      color: orange;
+    }
+
+    /* 
+        Атрибутные селекторы
+       (input с placeholder="Белый")
+        */
+    input[placeholder="Белый"] {
+      background: white;     /* "Белый" — фон белый */
+      color: #111;           /* текст на поле — чёрный для читабельности */
+      padding: 6px 8px;
+      border: 1px solid #cfcfcf;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    /* также пример атрибутного селектора*/
+    button[type="submit"].submit-btn {
+      /* текст кнопки будет чёрным (см. отдельный селектор ниже) */
+    }
+
+    /* 
+       5. Псевдоклассы и псевдоэлементы
+       */
+    .link:hover { text-decoration: underline; transform: translateY(-1px); }
+    .color-list li.highlighted::before {
+      content: "★ ";
+      margin-right: 4px;
+    }
+
+    /* 
+       6. Селекторы потомков и соседей
+       */
+    .sidebar .widget h3 { /* цвет задается ниже */
+    }
+
+    /* соседний селектор */
+    .important-widget h3 + p.note {
+      /* цвет задаём ниже (bordo) */
+    }
+
+    /* 
+       7. Селекторы по порядку (nth-child / nth-of-type)
+       используем для ссылок меню, поста 2, пунктов списка и т.д.
+       */
+
+    /* Заголовок страницы красный */
+    .main-title { /* класс присутствует в HTML */ }
+    h1.main-title { color: red; } /* селектор по тегу + классу */
+
+    /*конкретные пункты по порядку в менб */
+    .nav-list li:nth-child(1) .link { color: green; }        /* "Зеленый" */
+    .nav-list li:nth-child(2) .link.special-link { color: blue; } /* "Синий" */
+    .nav-list li:nth-child(3) .link { color: yellow; }       /* "Желтый" */
+
+    /* Пост 2 (вторая статья) */
+    .content .post:nth-of-type(2) h2,
+    .content .post:nth-of-type(2) p {
+      color: purple;
+    }
+
+    /* Список цветов в сайдбаре */
+    .color-list li:nth-child(1) { color: gray; }   /* "Серый" */
+    .color-list li:nth-child(2) { color: brown; }  /* "Коричневый" */
+    .color-list li.highlighted { color: black; }   /* "Черный" */
+
+    /* Секция сайдбара */
+    .sidebar .widget:nth-of-type(1) h3 { color: pink; }
+
+    /* Второй */
+    .sidebar .widget.important-widget h3 { color: maroon; }
+    .sidebar .widget.important-widget h3 + p.note { color: maroon; }
+
+    /* Кнопка в footer */
+    .submit-btn { color: black; background: #eee; }
+
+    /* Отступы*/
+    header, footer { max-width: 900px; margin-left: auto; margin-right: auto; }
+    section { max-width: 900px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="main-title">Красный</h1>
+
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#" class="link">Зеленый</a></li>
+        <li><a href="#" class="link special-link">Синий</a></li>
+        <li><a href="#" class="link">Желтый</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="content">
+    <article class="post" id="first-post">
+      <h2>Пост 1: Оранжевый</h2>
+      <p>Этот блок текста должен стать оранжевым.</p>
+    </article>
+
+    <article class="post">
+      <h2>Пост 2: Фиолетовый</h2>
+      <p>Этот блок текста должен стать фиолетовым.</p>
+    </article>
+  </section>
+
+  <section class="sidebar">
+    <div class="widget">
+      <h3>Розовый</h3>
+      <ul class="color-list">
+        <li>Цвет: Серый</li>
+        <li>Цвет: Коричневый</li>
+        <li class="highlighted">Цвет: Черный</li>
+      </ul>
+    </div>
+
+    <div class="widget important-widget">
+      <h3>Бордовый</h3>
+      <p class="note">Этот текст должен стать бордовым.</p>
+    </div>
+  </section>
+
+  <footer>
+    <form action="#" class="form">
+      <label for="name">Введите имя(атрибутный селектор):</label>
+      <input type="text" id="name" placeholder="Белый" />
+      <button type="submit" class="submit-btn">Черный</button>
+    </form>
+  </footer>
+
+</body>
+</html>
